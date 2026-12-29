@@ -1,0 +1,22 @@
+{
+  "updated_at": "Selasa, 29 Desember 2026 pukul 13.57 WIB",
+  "price": "3.615,56",
+  "status": "⏳ NO TRADE — belum ada setup aktif",
+  "score": 60,
+  "status_note": "Skor entry baru sekitar 60/100: SELL mengejar penurunan di demand yang baru direclaim dan melawan posisi di atas pivot lama tanpa tutup M15 di bawah flip; BUY belum reclaim/hold di atas 3.616,975. Setup hanya dikirim bila score ≥ 70 dan RR minimal 1:2. Halaman ini bukan sinyal entry.",
+  "buy_area": "3.614,33 – 3.615,10",
+  "buy_next": "3.612,27",
+  "buy_entry": null,
+  "sell_area": "3.616,85 – 3.616,98",
+  "sell_next": "3.618,71 – 3.619,47",
+  "sell_entry": null,
+  "pivot": "3.609,90",
+  "resistance": "3.619,47 (provisional)",
+  "support": "3.602,96",
+  "zone_note": "Harga di atas pivot lama (bias BUY konfluensi), tapi flip 3.616,85–3.616,98 belum direclaim dan ditahan. Area BUY/SELL adalah zona pantauan, bukan perintah entry — tunggu konfirmasi dan sinyal resmi di channel.",
+  "track": {
+    "signals": 4,
+    "tp1": 2,
+    "sl": 2
+  }
+}

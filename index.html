@@ -51,6 +51,8 @@
   .btn-green { background: rgba(255,255,255,.08); color: #ffd700; border: 1px solid #d4af37; }
   .risk { font-size: 12px; color: #c9bfa3; line-height: 1.6; text-align: center; margin-top: 16px; }
   .risk b { color: #ffd700; }
+  .area-buy{border-color:rgba(105,240,174,.6)} .area-sell{border-color:rgba(255,138,128,.6)}
+  .area-big{font-size:22px;font-weight:800} .buy-c{color:#69f0ae} .sell-c{color:#ff8a80}
 </style>
 </head>
 <body>
@@ -88,28 +90,43 @@
     <p class="note">Chart publik TradingView (OANDA:XAUUSD, M15). Harga bergerak langsung dari feed publik.</p>
   </div>
 
+  <div class="card area-buy">
+    <h2>🟢 AREA BUY (ZONA DEMAND)</h2>
+    <div class="area-big buy-c" id="buy-area">3.614,33 – 3.615,10</div>
+    <div class="row"><span class="k">Demand berikutnya</span><span class="v demand" id="buy-next">3.612,27</span></div>
+    <div class="row" id="buy-entry-row" style="display:none"><span class="k">Entry setup aktif</span><span class="v demand" id="buy-entry"></span></div>
+    <p class="note">Area pantauan beli di demand. Bukan perintah entry — tunggu konfirmasi rejection/hold dan sinyal resmi.</p>
+  </div>
+
+  <div class="card area-sell">
+    <h2>🔴 AREA SELL (ZONA SUPPLY)</h2>
+    <div class="area-big sell-c" id="sell-area">3.616,85 – 3.616,98</div>
+    <div class="row"><span class="k">Supply berikutnya</span><span class="v supply" id="sell-next">3.618,71 – 3.619,47</span></div>
+    <div class="row" id="sell-entry-row" style="display:none"><span class="k">Entry setup aktif</span><span class="v supply" id="sell-entry"></span></div>
+    <p class="note">Area pantauan jual di supply. Bukan perintah entry — tunggu konfirmasi rejection dan sinyal resmi.</p>
+  </div>
+
   <div class="card">
-    <h2>🗺️ ZONA & PIVOT TERAKHIR</h2>
-    <div class="row"><span class="k">Harga saat cek</span><span class="v">3.617,27</span></div>
-    <div class="row"><span class="k supply">Resistance ZigZag (LH)</span><span class="v supply">3.616,85</span></div>
-    <div class="row"><span class="k supply">Supply terdekat</span><span class="v supply">3.618,18 – 3.619,09</span></div>
-    <div class="row"><span class="k">Pivot Fibonacci 0,5</span><span class="v">3.609,90</span></div>
-    <div class="row"><span class="k demand">Demand terdekat</span><span class="v demand">3.614,46 – 3.614,91</span></div>
-    <div class="row"><span class="k demand">Demand berikutnya</span><span class="v demand">3.612,27 – 3.612,97</span></div>
-    <div class="row"><span class="k demand">Support ZigZag</span><span class="v demand">3.602,96</span></div>
-    <p class="note">Data dari pantauan Selasa, 29 Desember 2026 pukul 13.39 WIB. Harga di atas pivot, tapi lagi menyapu resistance dan belum ada penutupan M15 yang diterima di atasnya. Zona bisa berubah; sinyal resmi tetap di channel.</p>
+    <h2>🗺️ PIVOT & LEVEL ZIGZAG</h2>
+    <div class="row"><span class="k">Harga saat cek</span><span class="v" id="price">3.615,56</span></div>
+    <div class="row"><span class="k">Pivot Fibonacci 0,5</span><span class="v" id="pivot">3.609,90</span></div>
+    <div class="row"><span class="k supply">Resistance ZigZag</span><span class="v supply" id="resistance">3.619,47 (provisional)</span></div>
+    <div class="row"><span class="k demand">Support ZigZag</span><span class="v demand" id="support">3.602,96</span></div>
+    <p class="note" id="zone-note">Harga di atas pivot lama (bias BUY konfluensi), tapi flip belum direclaim dan ditahan.</p>
+    <p class="note">Data: <span id="updated-at">Selasa, 29 Desember 2026 pukul 13.57 WIB</span> • diperbarui otomatis dari pantauan KING AR bila zona/status berubah.</p>
   </div>
 
   <div class="card">
     <h2>🎯 STATUS SETUP TERAKHIR</h2>
-    <div class="status-big">⏳ NO TRADE — belum ada setup aktif</div>
-    <p class="note">Skor entry baru sekitar 60/100 saat data ini dibuat: BUY di sini mengejar harga di area supply, SELL melawan posisi harga yang jauh di atas pivot tanpa penolakan terkonfirmasi. Setup BUY/SELL hanya dikirim bila score ≥ 70 dan RR minimal 1:2. Halaman ini bukan sinyal entry.</p>
+    <div class="status-big" id="status">⏳ NO TRADE — belum ada setup aktif</div>
+    <div class="row"><span class="k">Score setup</span><span class="v" id="score">60/100</span></div>
+    <p class="note" id="status-note">Belum ada setup yang lolos score ≥ 70 dan RR minimal 1:2.</p>
   </div>
 
   <div class="card">
     <h2>🏆 TRACK RECORD</h2>
-    <div class="row"><span class="k">Sinyal utama</span><span class="v">4</span></div>
-    <div class="row"><span class="k">TP1 tercapai / Kena SL</span><span class="v">2 / 2</span></div>
+    <div class="row"><span class="k">Sinyal utama</span><span class="v" id="track-signals">4</span></div>
+    <div class="row"><span class="k">TP1 tercapai / Kena SL</span><span class="v" id="track-tpsl">2 / 2</span></div>
     <p class="note">Hasil dicatat jujur termasuk yang kena SL. Rekap mingguan tiap Sabtu di channel; rencana scalping grup dicatat terpisah.</p>
   </div>
 
@@ -122,6 +139,18 @@
   Trading berisiko dan tidak ada jaminan profit. Halaman ini hanya menampilkan chart publik dan zona pantauan, bukan perintah entry. Selalu pakai stop loss, risiko 0,5–1% per transaksi, dan kelola risiko dengan bijak.</p>
 </div>
 <script>
+  function setText(id,v){ if(v!==null&&v!==undefined&&v!==''){var e=document.getElementById(id); if(e)e.textContent=v;} }
+  fetch('data.json?v='+Date.now()).then(function(r){return r.json();}).then(function(d){
+    setText('buy-area',d.buy_area); setText('buy-next',d.buy_next);
+    setText('sell-area',d.sell_area); setText('sell-next',d.sell_next);
+    if(d.buy_entry){document.getElementById('buy-entry-row').style.display='flex'; setText('buy-entry',d.buy_entry);}
+    if(d.sell_entry){document.getElementById('sell-entry-row').style.display='flex'; setText('sell-entry',d.sell_entry);}
+    setText('price',d.price); setText('pivot',d.pivot); setText('resistance',d.resistance); setText('support',d.support);
+    setText('zone-note',d.zone_note); setText('updated-at',d.updated_at);
+    setText('status',d.status); if(d.score!==undefined&&d.score!==null)setText('score',d.score+'/100');
+    setText('status-note',d.status_note);
+    if(d.track){setText('track-signals',String(d.track.signals)); setText('track-tpsl',d.track.tp1+' / '+d.track.sl);}
+  }).catch(function(){});
   if (window.Telegram && window.Telegram.WebApp) {
     try { Telegram.WebApp.ready(); Telegram.WebApp.expand(); } catch (e) {}
   }
